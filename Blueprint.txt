@@ -1,0 +1,59 @@
+# Blueprint: Personalized News Reader for Elderly Use
+
+## Overview
+
+This document outlines the development plan for a personalized news reader application tailored for elderly users. The core mission is to provide a simple, accessible, and enjoyable news reading experience. The design will strictly adhere to accessibility best practices, ensuring clarity, ease of use, and comfort for users with varying visual and motor abilities.
+
+## Core Features & Design Principles
+
+### 1. **Accessibility-First Design (A11Y)**
+- **High-Contrast Themes:** The app will feature both light and dark modes with high-contrast color schemes to reduce eye strain.
+- **Adjustable Font Sizes:** Users will be able to increase or decrease the text size throughout the application. A large default font size will be used.
+- **Clear, Legible Typography:** We will use a clean, sans-serif font from `google_fonts` (e.g., 'Roboto', 'Open Sans') known for its readability.
+- **Simple, Uncluttered UI:** The layout will be spacious and free of unnecessary elements. Navigation will be straightforward and predictable.
+- **Large Touch Targets:** All buttons, list items, and interactive elements will be large and easy to tap.
+
+### 2. **Content & Personalization**
+- **News Categories:** Users will be able to browse news from different categories (e.g., World, Health, Technology, Sports).
+- **Simple Navigation:** A clear bottom navigation bar will allow users to switch between categories easily.
+- **Placeholder Content:** Initially, the app will be populated with placeholder news articles to demonstrate the UI and functionality.
+- **Future: API Integration:** The app will be built with a service layer that can be easily connected to a live news API (like NewsAPI.org or a public RSS feed) in the future.
+
+### 3. **Enhanced Functionalities**
+- **Text-to-Speech (Read Aloud):** Users will be able to have any article read aloud. This is critical for accessibility, especially for those with visual impairments.
+- **Article Bookmarking:** A "Save for Later" feature will allow users to bookmark articles they find interesting, making them easy to find and revisit.
+- **Enhanced Onboarding:** A simple, one-time guided tour on first app launch will explain key features like adjusting text size and using the read-aloud function.
+
+### 4. **Application Architecture**
+- **State Management:** `provider` will be used for managing app-wide state (e.g., theme, font size).
+- **Persistence:** `shared_preferences` will be used for persisting bookmarks and onboarding status.
+- **Text-to-Speech:** `flutter_tts` will be integrated for the read-aloud functionality.
+- **Service Layer:** A dedicated service will be responsible for fetching news data, making it easy to swap between placeholder data and a live API.
+- **Model-View-ViewModel (MVVM) approach:** The UI (View) will be separated from the business logic (ViewModel) and data (Model).
+
+## Development Plan: Current Request
+
+The current development will focus on building the foundational UI and features with placeholder data, including the new enhancements.
+
+**Steps:**
+
+1.  **Add Dependencies:** Integrate `provider` for state management, `google_fonts` for typography, `flutter_tts` for text-to-speech, and `shared_preferences` for persistence.
+2.  **Create Theming System:**
+    - Implement a `ThemeProvider` to manage light/dark modes.
+    - Define `ThemeData` for both modes with high-contrast colors and large, readable fonts.
+3.  **Develop Core Data Models:**
+    - Create an `Article` model to structure the news data.
+4.  **Implement Services:**
+    - **Mock News Service:** Create a service that provides a list of placeholder `Article` objects.
+    - **Bookmark Service:** Implement a service using `shared_preferences` to save and retrieve bookmarked articles.
+    - **Text-to-Speech Service:** Create a wrapper for the `flutter_tts` plugin to handle the read-aloud logic.
+5.  **Build UI Screens:**
+    - **Home Screen:** A screen that displays a list of news articles.
+    - **Article Detail Screen:** A screen that displays the full article, with controls for adjusting font size and a button to trigger text-to-speech.
+    - **Bookmarks Screen:** A screen to display the list of saved articles.
+    - **Onboarding Flow:** A simple, dismissible overlay or series of dialogs to guide first-time users.
+6.  **Set Up Navigation:**
+    - Implement navigation between the Home, Article Detail, and Bookmarks screens.
+7.  **Refine for Accessibility:**
+    - Ensure all interactive elements, including the new TTS and bookmark buttons, are clearly labeled for screen readers using `Semantics`.
+    - Test the UI with large font settings to prevent overflow issues.
